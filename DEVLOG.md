@@ -265,3 +265,212 @@ GitHub Actions automatically builds and deploys the updated website.
 **Next session starting point:** Homepage redesign and Featured Projects display.
 
 **Overall status:** Core website infrastructure, portfolio content system, GitHub integration, and automatic deployment are operational.
+
+
+---
+
+# Development Log — 2026-12-09
+
+## Milestone: Homepage V1 & Global Design System
+
+**Status: Local development and production build complete. Deployment pending.**
+
+## 1. Project Direction
+
+The website positioning was clarified.
+
+It is intended to be a comprehensive personal website and evolving portfolio, supporting professional development, technical capability demonstration, creative work, personal interests, and future career opportunities.
+
+The website is not limited to an architecture portfolio or a traditional software engineering resume.
+
+Long-term content may include:
+
+- Software development and web applications.
+- Data science and automation.
+- IT and infrastructure experiments.
+- Electronics and embedded systems.
+- Functional 3D printing and engineering projects.
+- Open-source projects and personal tools.
+- Architecture, art, design, and physical making.
+
+The immediate priority is to establish a usable website and migrate existing architecture projects before investing heavily in new features or visual redesign.
+
+## 2. Homepage V1
+
+Completed:
+
+- Replaced the original placeholder homepage.
+- Added a personal introduction and Hero section.
+- Added responsive typography using CSS clamp().
+- Added automatic Selected Projects.
+- Used Astro getCollection() to select featured projects.
+- Sorted projects using their existing order field.
+- Reused the existing ProjectCard component.
+- Added anchor navigation to Selected Projects.
+- Added Technical and Creative navigation cards.
+- Added About preview.
+- Added responsive desktop and mobile layouts.
+- Added keyboard focus styles.
+- Added code comments for easier maintenance.
+
+Homepage project content is automatically generated from the existing Markdown Content Collection.
+
+No Content Collection schema changes were required.
+
+## 3. Global Design System
+
+Created:
+
+src/styles/global.css
+
+Established native CSS Custom Properties as Design Tokens.
+
+The design variables include:
+
+- Background, text, accent, surface, and border colors.
+- Body and heading fonts.
+- Shared content widths.
+- Desktop and mobile page padding.
+- Card and button border radii.
+- Project grid spacing.
+
+The global stylesheet is imported by Layout.astro.
+
+Updated existing pages and components to reference shared tokens.
+
+The current visual design remains minimal and neutral. Future visual changes can be made independently from portfolio content.
+
+## 4. Components and Page Improvements
+
+Updated:
+
+- src/components/PortfolioPage.astro
+- src/components/ProjectCard.astro
+- src/layouts/Layout.astro
+- src/pages/index.astro
+- src/pages/about/index.astro
+- src/pages/technical/index.astro
+- src/pages/creative/index.astro
+- src/pages/[section]/[id].astro
+
+Additional improvements:
+
+- Unified shared project card styles.
+- Improved mobile page spacing.
+- Unified desktop and mobile grid gaps.
+- Added empty states to portfolio listing pages.
+- Improved Markdown link styling.
+- Added overflow handling for long text.
+- Added horizontal scrolling for code blocks.
+- Preserved original image aspect ratios in project detail pages.
+- Improved the readability of secondary text.
+
+No new npm packages were introduced.
+
+## 5. Architecture
+
+Established three primary layers:
+
+1. Presentation Layer: Global Design Tokens and component CSS.
+2. Structure Layer: Astro layouts, pages, and reusable components.
+3. Content Layer: Markdown, YAML frontmatter, schema, and image assets.
+
+This separation supports long-term maintainability and future visual redesigns without rewriting existing portfolio content.
+
+## 6. Local Testing
+
+Completed local preview checks:
+
+- Homepage renders correctly.
+- Featured Projects displays both existing sample projects.
+- Project cards link to detail pages.
+- Homepage anchor navigation works.
+- Technical and Creative navigation works.
+- About navigation works.
+- Global CSS variables update the relevant visual styles.
+- Portfolio pages and detail pages render correctly.
+
+Production build:
+
+npm run build
+
+Result:
+
+- Output mode: static
+- Generated pages: 6
+- Build duration: 638ms
+- Build completed successfully
+
+Generated routes:
+
+- /
+- /technical/
+- /creative/
+- /about/
+- /technical/wine-picker/
+- /creative/architecture-study/
+
+A physical mobile-device review and live deployment verification remain to be completed.
+
+## 7. Git Status Before Documentation
+
+- Branch: main
+- Local committed history aligned with origin/main
+- Previous confirmed remote commit: 27c567e
+- Modified tracked files: 8
+- Insertions: 604
+- Deletions: 94
+- New untracked directory: src/styles/
+
+The diff statistics above exclude new untracked files and subsequent documentation changes.
+
+## 8. Development and Collaboration Decisions
+
+- Prefer full-file replacements for manageable files when providing manual coding guidance.
+- Use precise search anchors and replacement ranges for longer files.
+- Inspect actual source code before proposing changes.
+- Preserve existing architecture and reusable components.
+- Avoid unnecessary dependencies.
+- Keep development incremental and testable.
+- Do not modify the remote repository without explicit authorization.
+- Update project documentation at meaningful milestones rather than every minor change.
+
+## 9. Documentation
+
+Review and update:
+
+- README.md
+- ROADMAP.md
+- DEVLOG.md
+- AGENTS.md
+
+Preserve previous development history.
+
+## 10. Remaining Release Tasks
+
+- Complete documentation updates.
+- Review all staged files.
+- Commit Homepage V1 and the global design system.
+- Push to GitHub.
+- Verify GitHub Actions.
+- Verify the live website.
+
+## 11. Next Development Session
+
+Phase 6 — Architecture Portfolio Migration.
+
+Begin by locating and reviewing original architecture portfolio materials from the previous Squarespace website.
+
+Prepare and migrate one real project first to validate:
+
+- Image directory structure.
+- Cover image preparation.
+- Markdown project content.
+- Project metadata.
+- Architectural drawings and renderings.
+- Project detail page presentation.
+- Desktop and mobile display.
+
+After the first real project is working, migrate the remaining selected architecture projects.
+
+Avoid unnecessary homepage redesign or additional technical features until real portfolio content is available.

@@ -1,3 +1,4 @@
+
 ---
 import Layout from '../layouts/Layout.astro';
 
@@ -37,16 +38,20 @@ const {
 </Layout>
 
 <style>
+  /* Page container */
+
   main {
-    max-width: 1100px;
+    max-width: var(--width-content);
     margin: 0 auto;
-    padding: 100px 30px;
+    padding: 100px var(--page-padding);
   }
+
+  /* Page introduction */
 
   .category {
     font-size: 12px;
     letter-spacing: 2px;
-    color: #888;
+    color: var(--color-subtle);
   }
 
   h1 {
@@ -58,13 +63,15 @@ const {
     max-width: 650px;
     font-size: 19px;
     line-height: 1.7;
-    color: #666;
+    color: var(--color-muted);
   }
+
+  /* Project section */
 
   .projects {
     margin-top: 100px;
     padding-top: 30px;
-    border-top: 1px solid #ddd;
+    border-top: 1px solid var(--color-border);
   }
 
   h2 {
@@ -72,6 +79,22 @@ const {
   }
 
   .empty-message {
-    color: #888;
+    color: var(--color-muted);
+  }
+
+  /* Responsive layout */
+
+  @media (max-width: 700px) {
+    main {
+      padding: 60px var(--page-padding-mobile);
+    }
+
+    .description {
+      font-size: 16px;
+    }
+
+    .projects {
+      margin-top: 60px;
+    }
   }
 </style>

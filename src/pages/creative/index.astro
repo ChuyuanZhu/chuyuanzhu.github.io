@@ -21,26 +21,39 @@ creativeProjects.sort(
   description="A collection of architecture, art, design, and hands-on creative explorations."
   sectionTitle="Selected Works"
 >
-  <div class="project-grid">
-    {
-      creativeProjects.map((project) => (
-        <ProjectCard project={project} />
-      ))
-    }
-  </div>
+  {
+    creativeProjects.length > 0 ? (
+      <div class="project-grid">
+        {creativeProjects.map((project) => (
+          <ProjectCard project={project} />
+        ))}
+      </div>
+    ) : (
+      <p class="empty-message">Creative projects coming soon.</p>
+    )
+  }
 </PortfolioPage>
 
 <style>
+  /* Project grid */
+
   .project-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px;
+    gap: var(--grid-gap);
     margin-top: 30px;
   }
+
+  .empty-message {
+    color: var(--color-muted);
+  }
+
+  /* Responsive layout */
 
   @media (max-width: 700px) {
     .project-grid {
       grid-template-columns: 1fr;
+      gap: var(--grid-gap-mobile);
     }
   }
 </style>

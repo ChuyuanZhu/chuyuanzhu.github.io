@@ -1,4 +1,6 @@
 ---
+import '../styles/global.css';
+
 const links = [
   { label: 'Home', href: '/' },
   { label: 'Technical', href: '/technical/' },
@@ -20,6 +22,8 @@ const links = [
   </head>
 
   <body>
+
+    <!-- Site Navigation -->
     <header class="site-header">
       <div class="nav-container">
         <a href="/" class="logo">Chuyuan Zhu</a>
@@ -39,43 +43,64 @@ const links = [
       </div>
     </header>
 
+    <!-- Page Content -->
     <div class="page-container">
       <slot />
     </div>
 
+    <!-- Site Footer -->
     <footer>
       <p>© {new Date().getFullYear()} Chuyuan Zhu</p>
     </footer>
+
   </body>
 </html>
 
 <style is:global>
+  /* Global base styles */
+
   * {
     box-sizing: border-box;
   }
 
   body {
     margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    color: #171717;
-    background: #fff;
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background: var(--color-background);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
   }
 
   a {
     color: inherit;
     text-decoration: none;
   }
+
+  a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
 </style>
 
 <style>
+  /* Site Navigation */
+
   .site-header {
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--color-surface-hover);
   }
 
   .nav-container {
-    max-width: 1200px;
+    max-width: var(--width-wide);
     margin: 0 auto;
-    padding: 24px 30px;
+    padding: 24px var(--page-padding);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -83,6 +108,7 @@ const links = [
   }
 
   .logo {
+    font-family: var(--font-heading);
     font-size: 20px;
     font-weight: 700;
   }
@@ -95,30 +121,37 @@ const links = [
 
   nav a {
     font-size: 14px;
-    color: #666;
+    color: var(--color-muted);
   }
 
   nav a:hover,
   nav a[aria-current="page"] {
-    color: #111;
+    color: var(--color-text);
   }
+
+  /* Page Content */
 
   .page-container {
     min-height: 75vh;
   }
 
+  /* Site Footer */
+
   footer {
-    border-top: 1px solid #eee;
+    border-top: 1px solid var(--color-surface-hover);
     text-align: center;
     padding: 24px;
-    color: #888;
+    color: var(--color-muted);
     font-size: 13px;
   }
+
+  /* Responsive Navigation */
 
   @media (max-width: 600px) {
     .nav-container {
       flex-direction: column;
       align-items: flex-start;
+      padding: 24px var(--page-padding-mobile);
     }
 
     nav {

@@ -1,0 +1,38 @@
+/* ========================================
+   Global Design Tokens
+   Chuyuan Zhu — Personal Website
+   ======================================== */
+
+:root {
+  /* Colors */
+  --color-background: #ffffff;
+  --color-text: #171717;
+  --color-muted: #666666;
+  --color-subtle: #777777;
+  --color-accent: #171717;
+  --color-on-accent: #ffffff;
+  --color-border: #dddddd;
+  --color-surface: #f6f6f6;
+  --color-surface-hover: #eeeeee;
+  --color-placeholder: #f1f1f1;
+
+  /* Typography */
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-heading: Arial, Helvetica, sans-serif;
+
+  /* Layout */
+  --width-wide: 1200px;
+  --width-content: 1100px;
+  --width-reading: 900px;
+
+  --page-padding: 30px;
+  --page-padding-mobile: 24px;
+
+  /* Border radius */
+  --radius-small: 4px;
+  --radius-card: 6px;
+
+  /* Grid spacing */
+  --grid-gap: 40px;
+  --grid-gap-mobile: 32px;
+}

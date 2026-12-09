@@ -1,3 +1,4 @@
+
 ---
 import Layout from '../../layouts/Layout.astro';
 import { getCollection, render } from 'astro:content';
@@ -41,13 +42,18 @@ const sectionName =
 
 <Layout>
   <main>
+
+    <!-- Back navigation -->
     <a class="back" href={`/${section}/`}>
       ← Back to {sectionName} Works
     </a>
 
+    <!-- Project header -->
     <header class="project-header">
       <p class="category">{category.toUpperCase()} / {year}</p>
+
       <h1>{title}</h1>
+
       <p class="description">{description}</p>
 
       <div class="tags">
@@ -55,14 +61,17 @@ const sectionName =
       </div>
     </header>
 
+    <!-- Project cover -->
     {cover && (
       <img class="cover" src={cover} alt={title} />
     )}
 
+    <!-- Markdown content -->
     <article class="project-body">
       <Content />
     </article>
 
+    <!-- External project links -->
     {(github || demo) && (
       <div class="project-links">
         {github && (
@@ -78,24 +87,31 @@ const sectionName =
         )}
       </div>
     )}
+
   </main>
 </Layout>
 
 <style>
+  /* Page container */
+
   main {
-    max-width: 900px;
+    max-width: var(--width-reading);
     margin: 0 auto;
-    padding: 80px 30px 120px;
+    padding: 80px var(--page-padding) 120px;
   }
+
+  /* Back navigation */
 
   .back {
     font-size: 14px;
-    color: #777;
+    color: var(--color-subtle);
   }
 
   .back:hover {
-    color: #111;
+    color: var(--color-text);
   }
+
+  /* Project header */
 
   .project-header {
     margin: 70px 0 50px;
@@ -104,7 +120,7 @@ const sectionName =
   .category {
     font-size: 12px;
     letter-spacing: 2px;
-    color: #888;
+    color: var(--color-subtle);
   }
 
   h1 {
@@ -115,8 +131,10 @@ const sectionName =
   .description {
     font-size: 20px;
     line-height: 1.7;
-    color: #666;
+    color: var(--color-muted);
   }
+
+  /* Project tags */
 
   .tags {
     display: flex;
@@ -126,23 +144,29 @@ const sectionName =
   }
 
   .tags span {
-    background: #f3f3f3;
+    background: var(--color-surface);
     padding: 7px 12px;
     font-size: 12px;
-    border-radius: 4px;
+    border-radius: var(--radius-small);
   }
 
+  /* Project cover */
+
   .cover {
+    display: block;
     width: 100%;
     height: auto;
-    border-radius: 6px;
+    border-radius: var(--radius-card);
     margin-bottom: 50px;
   }
 
+  /* Markdown content */
+
   .project-body {
-    border-top: 1px solid #ddd;
+    border-top: 1px solid var(--color-border);
     padding-top: 35px;
     line-height: 1.8;
+    overflow-wrap: anywhere;
   }
 
   .project-body :global(h2) {
@@ -152,7 +176,7 @@ const sectionName =
 
   .project-body :global(p) {
     font-size: 17px;
-    color: #555;
+    color: var(--color-muted);
   }
 
   .project-body :global(img) {
@@ -160,16 +184,57 @@ const sectionName =
     height: auto;
   }
 
+  .project-body :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .project-body :global(pre) {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* External project links */
+
   .project-links {
     display: flex;
+    flex-wrap: wrap;
     gap: 24px;
     margin-top: 60px;
     padding-top: 30px;
-    border-top: 1px solid #ddd;
+    border-top: 1px solid var(--color-border);
   }
 
   .project-links a {
     text-decoration: underline;
     text-underline-offset: 4px;
+  }
+
+  /* Responsive layout */
+
+  @media (max-width: 700px) {
+    main {
+      padding: 50px var(--page-padding-mobile) 80px;
+    }
+
+    .project-header {
+      margin: 40px 0 30px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 8vw, 48px);
+    }
+
+    .description {
+      font-size: 17px;
+    }
+
+    .cover {
+      margin-bottom: 30px;
+    }
+
+    .project-body :global(p) {
+      font-size: 16px;
+    }
   }
 </style>

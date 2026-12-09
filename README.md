@@ -1,70 +1,176 @@
-# Chuyuan Zhu — Personal Website
+# Chuyuan Zhu — Personal Website & Portfolio
 
-A personal website and growing portfolio for **technical projects, architecture, art, design, and things I make**.
+A personal website and evolving portfolio documenting my technical projects, creative work, professional capabilities, interests, and things I design and build.
 
 **Live site:** https://chuyuanzhu.github.io/  
 **Repository:** https://github.com/ChuyuanZhu/chuyuanzhu.github.io
 
-> **Project status:** Live, with the core portfolio system working. The homepage, visual identity, and some project content are still being developed. Some current projects are demos/placeholders.
+> **Project status:** Core infrastructure and Homepage V1 are complete locally. The next priority is migrating real portfolio content, starting with existing architecture projects.
 
 ## Purpose
 
-This website is intended to be a **long-term, independently maintainable portfolio**, not a one-off page or a subscription-based website. Its content should remain easy to update, export, and host elsewhere.
+This website is intended to be a long-term, independently maintainable personal website and portfolio.
 
-- **Technical:** Web applications, data projects, automation, and experiments.
-- **Creative:** Architecture, illustration, art, and physical making.
-- **About:** Background and contact information.
-- **Home:** An introduction and, in a future update, a selection of featured work.
+It serves as a platform for:
+
+- Professional development and career opportunities.
+- Demonstrating technical skills through real projects.
+- Sharing personal tools, experiments, and open-source projects.
+- Documenting engineering, electronics, embedded systems, and physical making.
+- Showcasing architecture, art, and creative design.
+- Recording personal learning and development over time.
+
+It is not limited to an architecture portfolio or a software engineering resume. The website should evolve alongside my interests, capabilities, and career.
+
+## Website Structure
+
+- **Home:** Personal introduction, automatically selected projects, section navigation, and About preview.
+- **Technical:** Software, web applications, data science, automation, IT, engineering, electronics, embedded systems, and technical experiments.
+- **Creative:** Architecture, illustration, painting, design, woodworking, leathercraft, 3D art, and hands-on making.
+- **About:** Personal background, professional experience, skills, interests, and contact information.
+
+Project categories remain flexible. Projects should be classified according to the capabilities and outcomes they primarily demonstrate.
 
 ## Technology
 
-- **Astro** for static site generation, routing, and reusable components.
-- **HTML and CSS** for structure and design; **JavaScript/TypeScript** only when useful.
-- **Markdown + YAML frontmatter** for project content.
-- **Git + GitHub** for version history and source hosting.
-- **GitHub Actions + GitHub Pages** for automated static deployment.
+- Astro for static site generation, routing, and reusable components.
+- HTML and CSS for structure and visual design.
+- JavaScript and TypeScript only where useful.
+- Markdown and YAML frontmatter for project content.
+- Astro Content Collections for structured project data.
+- Native CSS Custom Properties for Design Tokens.
+- Git and GitHub for version control.
+- GitHub Actions and GitHub Pages for automated deployment.
 
-The published site is static HTML, CSS, images, and any necessary JavaScript. Browsers do **not** need Astro to view it.
+The published website consists of static HTML, CSS, images, and necessary JavaScript. Browsers do not need Astro to view it.
 
-## Project structure
+## Architecture
+
+The project follows three primary layers.
+
+### Presentation Layer
+
+Controls visual appearance:
+
+- Global Design Tokens.
+- Typography and colors.
+- Spacing and responsive layouts.
+- Component-specific CSS.
+
+### Structure Layer
+
+Controls page structure and presentation logic:
+
+- Shared site layout.
+- Reusable project cards.
+- Portfolio section templates.
+- Homepage sections.
+- Automatically generated project detail pages.
+
+### Content Layer
+
+Stores portfolio content independently:
+
+- Markdown project files.
+- YAML frontmatter.
+- Content Collection schema.
+- Images and supporting assets.
+
+Visual redesigns should not require rewriting existing project content.
+
+## Project Structure
 
 ```text
-.github/workflows/deploy.yml    # Automatic GitHub Pages deployment
-public/                         # Public static files (add project images here)
+.github/workflows/deploy.yml
+public/
 src/
-  components/                   # Reusable UI, including ProjectCard and PortfolioPage
-  content/projects/             # One Markdown file per portfolio project
-  content.config.ts             # Project metadata schema
-  layouts/Layout.astro          # Shared header, navigation, footer, styles
+  assets/
+  components/
+    PortfolioHeader.astro
+    PortfolioPage.astro
+    ProjectCard.astro
+    Welcome.astro
+  content/
+    projects/
+  layouts/
+    Layout.astro
   pages/
-    index.astro                 # Home
-    technical/index.astro       # Technical project listing
-    creative/index.astro        # Creative project listing
-    about/index.astro           # About
-    [section]/[id].astro        # Automatically generated project detail pages
-astro.config.mjs                # Site URL and Astro configuration
-package.json                   # Commands and dependencies
-package-lock.json              # Dependency lockfile
-ROADMAP.md                     # What to build next
-DEVLOG.md                      # Work completed, problems, and next-session notes
+    index.astro
+    technical/index.astro
+    creative/index.astro
+    about/index.astro
+    [section]/[id].astro
+  styles/
+    global.css
+  content.config.ts
+astro.config.mjs
+package.json
+package-lock.json
+README.md
+ROADMAP.md
+DEVLOG.md
+AGENTS.md
 ```
 
-## Local development
+Some unused starter components remain and may be reviewed later.
 
-Use a Node.js version supported by the version of Astro in this repository. Check `package.json` for the project's declared requirement.
+## Local Development
+
+Use a Node.js version supported by the version of Astro declared in this repository.
 
 ```bash
-npm ci                 # Install exact locked dependencies
-npm run dev            # Local development: http://localhost:4321/
-npm run build          # Build static site into dist/
-npm run preview        # Preview the production build locally
+npm ci
+npm run dev
+npm run build
+npm run preview
 ```
 
-`dist/` is generated output, **not** the primary source of the website. Do not edit it by hand or normally commit it to Git.
+Development website:
 
-## Adding or editing a portfolio project
+http://localhost:4321/
 
-Create or edit a Markdown file in `src/content/projects/`, for example `my-project.md`:
+The `dist/` directory is generated build output, not the primary website source. Do not edit it manually or normally commit it to Git.
+
+## Global Design System
+
+Global Design Tokens are maintained in:
+
+`src/styles/global.css`
+
+They include:
+
+- Background and text colors.
+- Accent colors.
+- Surface and border colors.
+- Body and heading fonts.
+- Content widths.
+- Desktop and mobile page padding.
+- Card and button border radii.
+- Project grid spacing.
+
+The global stylesheet is imported by `src/layouts/Layout.astro`.
+
+Pages and components should reference existing tokens when appropriate.
+
+Example:
+
+```css
+color: var(--color-text);
+background: var(--color-surface);
+max-width: var(--width-content);
+```
+
+Keep component-specific layout values local when they do not need to be shared.
+
+The current visual identity is a minimal, neutral starting point and can be redesigned incrementally.
+
+## Adding or Editing a Portfolio Project
+
+Create or edit a Markdown file in:
+
+`src/content/projects/`
+
+Example: `my-project.md`
 
 ```md
 ---
@@ -77,7 +183,7 @@ cover: "/images/technical/my-project/cover.webp"
 tags:
   - HTML
   - CSS
-featured: false
+featured: true
 order: 10
 ---
 
@@ -94,101 +200,177 @@ Explain the design or development process.
 Show the result and what you learned.
 ```
 
-The current `section` values are `technical` and `creative`; new projects appear automatically in the corresponding section. The project filename becomes the URL slug (for example, `/technical/my-project/`). Optional fields include `cover`, `tags`, `featured`, `order`, `github`, and `demo`; see `src/content.config.ts` for the source of truth.
+The current section values are `technical` and `creative`.
 
-The detail-page template already renders the project's main `<h1>` from `title`. Start the Markdown body with `##` headings to avoid duplicate top-level headings. Keep filenames and published URLs stable when possible; if a public URL must change, consider redirects or updating incoming links.
+New projects automatically appear in their corresponding portfolio section.
 
-## Long-term Maintainability Guidelines / 长期维护规范
+Projects with `featured: true` automatically appear in the homepage Selected Projects section.
 
-These are the default rules for future work on this site. **Prefer small, reversible improvements over adding complexity.** Any significant exception should be documented in the commit message or `DEVLOG.md`.
+Projects are sorted by their `order` value. Lower values appear first.
 
-### 1. Use web standards first
+Optional fields include:
 
-- Prefer **semantic HTML and native CSS** for layout, typography, responsiveness, and simple animations.
-- Add **vanilla JavaScript** only for interactions that genuinely need it.
-- Do not add React, Vue, a UI component system, or a heavy animation library solely for a visual effect achievable with CSS.
-- Favor graceful behavior when JavaScript is unavailable for content pages.
+- cover
+- tags
+- featured
+- order
+- github
+- demo
 
-### 2. Keep Astro components small and reusable
+See `src/content.config.ts` for the authoritative schema.
 
-- Preserve the shared `Layout.astro`, `PortfolioPage.astro`, and `ProjectCard.astro` approach.
-- Put shared layouts and patterns in components; keep page files focused on data and page-specific content.
-- Avoid copying the same layout and CSS into multiple pages. Avoid abstracting a component before there is a real reuse case.
-- Prefer readable naming, simple props, and clear code over clever shortcuts.
+For a project stored as `my-project.md` in the Technical section, the generated URL is:
 
-### 3. Separate content from presentation
+`/technical/my-project/`
 
-- Keep project descriptions and metadata in **Markdown**, with YAML frontmatter validated by `src/content.config.ts`.
-- Use a consistent metadata schema for Technical and Creative projects; extend it deliberately when new needs arise.
-- Do not hard-code portfolio items into the homepage or section pages when the collection can supply them.
-- Preserve original text and editable source files where possible, including the original architecture portfolio materials.
+The detail-page template already renders the project title as an H1 heading. Start Markdown body sections with H2 headings.
 
-### 4. Own important assets
+Keep published URLs stable whenever possible.
 
-- Keep the website's essential project images and supporting files in the repository when size and licensing allow.
-- Use descriptive, consistent filenames and paths, e.g. `public/images/architecture/project-name/cover.webp`.
-- Optimize web images before committing them; keep high-resolution originals in a **separate backup**, not necessarily in Git.
-- Provide meaningful alt text. Avoid relying on temporary third-party image URLs for essential content.
-- If large videos or interactive demos must be hosted elsewhere, retain a local master or independent copy where practical.
+## Image and Asset Management
 
-### 5. Minimize dependencies and make builds reproducible
+Store essential website images locally in the repository when size and licensing allow.
 
-- Prefer Astro's built-in capabilities before installing third-party packages.
-- Add a dependency only for a clear need; check its maintenance, license, size, and migration cost.
-- Keep `package-lock.json` committed and use `npm ci` for reproducible installs.
-- Upgrade Astro, Node.js, and GitHub Actions deliberately, **one change at a time**, after checking compatibility and running a build.
-- Do not upgrade dependencies merely to have the newest version; address security and compatibility fixes appropriately.
+Recommended structure:
 
-### 6. Design for accessibility and multiple screens
+```text
+public/images/
+  creative/
+    project-name/
+      cover.webp
+      image-01.webp
+      image-02.webp
+  technical/
+    project-name/
+      cover.webp
+      screenshot-01.webp
+```
 
-- Use semantic headings (one primary H1 per page), landmarks, labels, and descriptive links.
-- Make navigation and interactive elements usable with a keyboard, with visible focus states.
-- Test mobile and desktop layouts, color contrast, readable type sizes, and images that do not overflow.
+Use descriptive filenames and web-optimized images.
+
+Keep original high-resolution images, design files, and other large source assets in a separate backup.
+
+Avoid depending on temporary third-party image URLs.
+
+## Long-term Maintainability Guidelines
+
+Prefer small, reversible improvements over adding unnecessary complexity.
+
+Significant exceptions should be documented in DEVLOG.md or the relevant commit.
+
+### 1. Use Web Standards First
+
+- Prefer semantic HTML and native CSS.
+- Use vanilla JavaScript only when genuinely useful.
+- Do not introduce React, Vue, large UI frameworks, or animation libraries solely for effects achievable with CSS.
+- Favor graceful behavior when JavaScript is unavailable.
+
+### 2. Keep Astro Components Small and Reusable
+
+- Preserve shared layouts and existing reusable components.
+- Keep page files focused on data and page-specific content.
+- Avoid duplicating large amounts of layout code and CSS.
+- Avoid premature abstraction.
+- Prefer readable naming and simple component interfaces.
+
+### 3. Separate Content from Presentation
+
+- Keep project content and metadata in Markdown.
+- Validate metadata through the Content Collection schema.
+- Avoid hard-coding portfolio items into page templates.
+- Preserve original content and editable source materials.
+- Reuse existing Design Tokens where appropriate.
+
+### 4. Own Important Assets
+
+- Store essential website assets locally when practical.
+- Optimize images before committing them.
+- Keep high-resolution originals separately backed up.
+- Provide meaningful image alternative text.
+- Retain independent copies of externally hosted project assets.
+
+### 5. Minimize Dependencies
+
+- Prefer Astro and browser-native capabilities.
+- Add dependencies only for a clear need.
+- Evaluate maintenance, licensing, size, and migration costs.
+- Keep package-lock.json committed.
+- Use npm ci for reproducible installations.
+- Upgrade dependencies deliberately and test each significant change.
+
+### 6. Design for Accessibility and Responsiveness
+
+- Use semantic headings and landmarks.
+- Maintain visible keyboard focus states.
+- Test desktop and mobile layouts.
+- Ensure sufficient color contrast and readable text.
+- Prevent images and content from overflowing.
 - Respect reduced-motion preferences for nonessential animation.
-- Keep page load light, especially on image-heavy architecture projects.
+- Keep image-heavy project pages efficient.
 
-### 7. Protect portability and privacy
+### 7. Protect Portability and Privacy
 
-- Keep essential portfolio pages **static-first**, avoiding mandatory server-side databases or third-party APIs for their content.
-- Keep the GitHub repository public-safe: **never commit passwords, tokens, `.env` secrets, private client data, or confidential work**.
-- Ensure you have permission to publish each project, its images, and any code or third-party assets.
-- Avoid creating features whose content disappears when a vendor or subscription ends.
+- Keep the website static-first.
+- Avoid mandatory backend services or databases.
+- Never commit credentials, tokens, private client data, or confidential work.
+- Confirm permission to publish project materials.
+- Use public, anonymized, or independently created examples when demonstrating professional capabilities.
+- Avoid essential features that disappear when a vendor or subscription ends.
 
-### 8. Make small, testable changes
+### 8. Make Small, Testable Changes
 
-- Work in small steps; verify the site locally before committing.
-- Run `npm run build` before significant deployments and confirm it completes without errors.
-- Test Home, Technical, Creative, About, a project card, and a project detail page when relevant.
-- Use descriptive Git commit messages. Do not force-push or rewrite published history as a routine fix.
-- Check GitHub Actions after pushing, and confirm the live site works after a deployment.
+- Develop incrementally.
+- Test changes locally.
+- Run npm run build before significant deployments.
+- Verify navigation and project detail pages.
+- Use descriptive commit messages.
+- Avoid force-pushing or rewriting published history as a routine fix.
+- Verify GitHub Actions after pushing.
 
-### 9. Keep the documentation current
+### 9. Keep Documentation Current
 
-- **README.md:** Project purpose, setup instructions, and maintainability rules (this file).
-- **ROADMAP.md:** Planned work and actual completion status.
-- **DEVLOG.md:** What changed in each work session, problems and solutions, and the next concrete step.
-- Update ROADMAP and DEVLOG at meaningful milestones; do not create unnecessary project-management files.
+- README.md: Project purpose, architecture, usage, and long-term guidelines.
+- ROADMAP.md: Development plans and completion status.
+- DEVLOG.md: Development history, decisions, issues, and next steps.
+- AGENTS.md: AI-assisted development and collaboration guidelines.
 
-### 10. Keep an exit and recovery path
+Update documents when relevant, not automatically after every small change.
 
-- Keep the repository, lockfile, Markdown content, and original media backed up independently where practical.
-- At major milestones, archive a successful `dist/` build as an **optional static-site fallback**; do not treat it as a substitute for source code.
-- If GitHub Pages becomes unsuitable, the static build can be hosted elsewhere. If Astro becomes unsuitable, the Markdown, assets, HTML/CSS design choices, and Git history remain reusable, though components may need rewriting.
-- Prefer reversible, incremental migrations over wholesale rewrites.
+### 10. Keep an Exit and Recovery Path
 
-## Pre-push checklist
+- Preserve Git history and dependency lockfiles.
+- Back up important source materials and original assets independently.
+- Optionally archive successful static builds at major milestones.
+- Keep Markdown content and assets portable.
+- Prefer reversible, incremental migrations.
 
-- [ ] The new or edited content is accurate and publishable.
-- [ ] No secrets, private information, or unlicensed assets were added.
-- [ ] Page links, images, and keyboard navigation work as expected.
-- [ ] `npm run build` completes successfully.
-- [ ] `ROADMAP.md` / `DEVLOG.md` are updated if this is a milestone.
-- [ ] The Git commit message explains the change.
-- [ ] After push, the GitHub Actions deployment succeeds.
+## Development Workflow
+
+1. Review Git status and relevant project documentation.
+2. Define a small and testable development goal.
+3. Inspect the current source code.
+4. Make changes locally.
+5. Preview and test.
+6. Run a production build.
+7. Update relevant documentation.
+8. Commit and push.
+9. Verify the deployment and live website.
+
+## Pre-push Checklist
+
+- [ ] New or edited content is accurate and publishable.
+- [ ] No credentials or confidential information are included.
+- [ ] Navigation, links, and images work.
+- [ ] Relevant responsive layouts have been tested.
+- [ ] npm run build completes successfully.
+- [ ] Relevant project documentation is updated.
+- [ ] The commit message describes the change.
+- [ ] GitHub Actions succeeds after pushing.
+- [ ] The live website is verified after deployment.
 
 ## Deployment
 
-A push to `main` triggers `.github/workflows/deploy.yml`, which builds Astro and deploys the generated site to GitHub Pages. Changes to source files are not published until committed and pushed.
+A push to main triggers the GitHub Actions deployment workflow.
 
 ```bash
 git status
@@ -197,12 +379,20 @@ git commit -m "Describe the change"
 git push
 ```
 
-If the remote was updated elsewhere, first inspect your local changes and synchronize carefully; do not blindly overwrite remote history. Proxy configuration, if needed on a particular computer or network, should stay **outside** the public repository.
+Keep local network and proxy configuration outside the repository.
 
-## Next development priorities
+If the remote repository has changed, inspect and synchronize carefully before pushing.
 
-See `ROADMAP.md` for current details. The immediate priorities are a designed homepage, automatic featured-project display, a consistent visual identity, and replacing placeholder projects with real architecture and technical work.
+## Next Development Priorities
+
+See ROADMAP.md for the current development plan.
+
+Immediate priority:
+
+Migrate existing architecture portfolio projects and establish a practical workflow for adding real project content.
+
+Further technical projects, professional information, and visual improvements will be added incrementally.
 
 ---
 
-Built and maintained as an evolving personal project. Content and code remain versioned in this repository.
+Built and maintained as an evolving personal project.
