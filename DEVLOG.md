@@ -474,3 +474,252 @@ Prepare and migrate one real project first to validate:
 After the first real project is working, migrate the remaining selected architecture projects.
 
 Avoid unnecessary homepage redesign or additional technical features until real portfolio content is available.
+
+---
+
+# Development Log — 2026-12-12
+
+## Milestone: Creative Portfolio & Artworks Gallery V2
+
+**Status:** Local implementation, browser testing, and production build complete.
+Public deployment verification pending.
+
+## 1. Creative Portfolio Migration
+
+Migrated five independent creative projects:
+
+- Fluxion
+- Modular Housing System
+- Fragments of My Life
+- Escaping Manual
+- Alternating Time and Space
+
+Removed the Architecture Study demonstration project.
+
+Preserved the existing Markdown Content Collection architecture.
+
+Prepared project descriptions, metadata, cover images,
+design studies, physical model photographs,
+and available creative process photographs.
+
+Retained earlier projects as part of the personal creative archive.
+
+Project descriptions distinguish conceptual proposals
+from engineered or validated systems.
+
+## 2. Artworks Content System
+
+Created:
+
+- src/data/artworks.json
+- src/pages/creative/artworks/index.astro
+- src/components/ArtworkGallery.astro
+
+Migrated 28 artworks across three categories:
+
+- Paintings: 20
+- Drawings: 6
+- Studies & Experiments: 2
+
+Gallery artwork metadata is managed independently
+from Markdown-based individual projects.
+
+Titles, dates, dimensions, locations, and descriptions
+remain optional.
+
+Unknown information is not invented.
+
+Artwork ordering follows the JSON array order
+within each category.
+
+## 3. Gallery V2 — Layout
+
+Replaced the original fixed-row CSS Grid
+with a masonry-style CSS multi-column layout.
+
+Implemented responsive column counts:
+
+- Desktop: three columns.
+- Tablet: two columns.
+- Mobile: one column.
+
+Preserved original image aspect ratios.
+
+Identified an issue with categories containing
+only a small number of artworks.
+
+Implemented a hybrid layout:
+
+- Three or fewer artworks: horizontal CSS Grid.
+- Four or more artworks: multi-column masonry.
+
+This prevents small categories from placing
+all artworks in a single left-hand column.
+
+## 4. Lightbox
+
+Implemented a native HTML dialog
+and JavaScript artwork viewer.
+
+Features:
+
+- In-page full-image viewing.
+- Previous and next artwork navigation.
+- Navigation within the current artwork category.
+- Keyboard arrow navigation.
+- Escape and close-button support.
+- Dynamic artwork metadata.
+- Scroll locking and focus restoration.
+- Standard image links as a non-JavaScript fallback.
+
+No third-party gallery or animation libraries were introduced.
+
+## 5. Gallery Preview
+
+Created:
+
+- src/components/GalleryPreview.astro
+- src/data/gallery-preview.json
+
+Updated:
+
+- src/pages/creative/index.astro
+
+Replaced the text-only Artworks entry
+with an editorial image preview.
+
+The Creative page displays up to four selected artworks,
+the total artwork count, and a link to the full gallery.
+
+Preview selection and ordering are controlled
+through gallery-preview.json.
+
+The preview reuses existing artwork data and image assets.
+
+## 6. Asset Preparation and Optimization
+
+Converted and organized creative assets in WebP format.
+
+Preserved artwork proportions and original visual content.
+
+Excluded selected film, animation, and game copies
+from the public gallery.
+
+Added source and ownership notes where relevant.
+Publication rights for some third-party reference imagery
+remain unverified.
+
+Optimized the Fragments of My Life cover
+using the locally installed cwebp tool.
+
+Before optimization:
+
+- Dimensions: 3914 x 2673 px.
+- File size: approximately 19 MB.
+
+After optimization:
+
+- Dimensions: 2800 x 1913 px.
+- File size: approximately 1.6 MB.
+- Quality setting: 88.
+- Compression method: 6.
+
+The high-resolution version was backed up
+outside the Git repository.
+
+The existing image path was preserved.
+
+## 7. Local Testing
+
+The project owner completed the final browser testing checklist.
+
+Verified locally:
+
+- Homepage and Selected Projects.
+- Main navigation.
+- Five independent Creative project pages.
+- Gallery Preview and artwork count.
+- All 28 gallery artworks.
+- Artwork categories.
+- Masonry and hybrid layouts.
+- Original artwork proportions.
+- Lightbox opening and closing.
+- Keyboard navigation.
+- Technical and About pages.
+- Mobile layouts using browser device simulation.
+
+Physical mobile-device testing remains optional future work.
+
+Production build has been verified successfully.
+Public deployment verification remains pending.
+
+## 8. Maintainability Decisions
+
+- Preserve the existing Astro architecture.
+- Keep individual projects in Markdown.
+- Keep gallery metadata in JSON.
+- Keep gallery preview selection in a separate JSON file.
+- Reuse existing image assets.
+- Preserve global Design Tokens.
+- Prefer native browser features.
+- Avoid unnecessary npm dependencies.
+- Keep original high-resolution assets outside the repository.
+
+## 9. Remaining Improvements
+
+Deferred until a demonstrated need:
+
+- Centralized ordering for independent projects.
+- Medium and category filtering.
+- Visual artwork management tools.
+- Further image-loading optimization.
+- More advanced Lightbox interactions.
+- Additional artwork metadata.
+- Broader accessibility testing.
+
+## 10. Release Tasks
+
+- Review publication rights and staged assets.
+- Complete production build.
+- Update and stage relevant documentation.
+- Commit Creative Portfolio and Gallery V2.
+- Push to GitHub.
+- Verify GitHub Actions.
+- Verify the live website.
+
+## 11. Next Development Phase
+
+Phase 7 — Technical & Personal Portfolio Development.
+
+Prioritize real technical projects and practical learning.
+
+Complete the Wine Picker project documentation
+and gradually add software, automation, data science,
+electronics, embedded systems, and physical-making projects.
+
+Continue adding creative work incrementally
+using the established content systems.
+
+## 12. Production Build Verification
+
+Date: 2026-12-12
+
+Command: npm run build
+
+Results:
+
+- Output mode: static
+- Generated pages: 11
+- Build duration: 715ms
+- Build completed successfully
+- No errors or warnings reported
+
+All expected portfolio routes were generated.
+
+The Architecture Study demonstration route
+is no longer included.
+
+Creative Portfolio and Artworks Gallery V2
+are ready for Git staging and release review.
+
+Public deployment verification remains pending.

@@ -1,0 +1,178 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ArtworkGallery from '../../../components/ArtworkGallery.astro';
+import artworks from '../../../data/artworks.json';
+
+const categories = [
+  {
+    id: 'paintings',
+    title: 'Paintings',
+  },
+  {
+    id: 'drawings',
+    title: 'Drawings',
+  },
+  {
+    id: 'studies',
+    title: 'Studies & Experiments',
+  },
+];
+
+const groups = categories.map((category) => ({
+  ...category,
+  artworks: artworks.filter(
+    (artwork) => artwork.category === category.id
+  ),
+}));
+---
+
+<Layout>
+  <main class="artworks-page">
+
+    <a class="back-link" href="/creative/">
+      ← Back to Creative
+    </a>
+
+    <header class="page-introduction">
+      <p class="eyebrow">
+        Creative / Visual Works
+      </p>
+
+      <h1>Artworks</h1>
+
+      <p class="introduction">
+        A collection of paintings, drawings, and
+        creative explorations across different media.
+      </p>
+    </header>
+
+    <nav class="category-nav" aria-label="Artwork categories">
+      {groups.filter((group) => group.artworks.length > 0)
+        .map((group) => (
+          <a href={`#${group.id}`}>
+            {group.title} ↓
+          </a>
+        ))}
+    </nav>
+
+    {groups.map((group) => (
+      group.artworks.length > 0 && (
+        <section class="gallery-section" id={group.id}>
+          <div class="section-heading">
+            <h2>{group.title}</h2>
+            <p>
+              {group.artworks.length}
+              {' '}
+              {group.artworks.length === 1 ? 'work' : 'works'}
+            </p>
+          </div>
+
+          <ArtworkGallery artworks={group.artworks} />
+        </section>
+      )
+    ))}
+
+  </main>
+</Layout>
+
+<style>
+  .artworks-page {
+    max-width: var(--width-content);
+    margin: 0 auto;
+    padding: 70px var(--page-padding) 100px;
+  }
+
+  .back-link {
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+
+  .back-link:hover {
+    text-decoration: underline;
+  }
+
+  .page-introduction {
+    margin-top: 60px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-subtle);
+  }
+
+  h1 {
+    font-size: clamp(36px, 6vw, 64px);
+    margin: 25px 0;
+  }
+
+  .introduction {
+    max-width: 650px;
+    font-size: 19px;
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+
+  .category-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 36px;
+  }
+
+  .category-nav a {
+    background: var(--color-surface);
+    padding: 12px 18px;
+    border-radius: var(--radius-small);
+    font-size: 14px;
+  }
+
+  .category-nav a:hover {
+    background: var(--color-surface-hover);
+  }
+
+  .gallery-section {
+    margin-top: 70px;
+    padding-top: 30px;
+    border-top: 1px solid var(--color-border);
+    scroll-margin-top: 30px;
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+
+  .section-heading h2 {
+    font-size: 28px;
+    margin: 0;
+  }
+
+  .section-heading p {
+    font-size: 13px;
+    color: var(--color-muted);
+    margin: 0;
+  }
+
+  @media (max-width: 700px) {
+    .artworks-page {
+      padding: 40px var(--page-padding-mobile) 60px;
+    }
+
+    .page-introduction {
+      margin-top: 40px;
+    }
+
+    .introduction {
+      font-size: 16px;
+    }
+
+    .gallery-section {
+      margin-top: 50px;
+    }
+  }
+</style>

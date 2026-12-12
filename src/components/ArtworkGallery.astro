@@ -1,0 +1,612 @@
+---
+interface Artwork {
+  id: string;
+  category: string;
+  image: string;
+  alt: string;
+  title?: string;
+  medium?: string;
+  year?: number;
+  dimensions?: string;
+  description?: string;
+  location?: string;
+}
+
+interface Props {
+  artworks: Artwork[];
+}
+
+const { artworks } = Astro.props;
+---
+
+<div class="artwork-gallery" data-artwork-gallery>
+
+  <div class:list={[
+    'artwork-grid',
+    { 'small-gallery': artworks.length <= 3 }
+  ]}>
+    {artworks.map((artwork, index) => (
+      <figure class="artwork">
+
+        <a
+          class="artwork-image"
+          href={artwork.image}
+          data-artwork-index={index}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View artwork: ${artwork.title ?? artwork.alt}`}
+        >
+          <img
+            src={artwork.image}
+            alt={artwork.alt}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+
+        <figcaption class="artwork-info">
+
+          {artwork.title && (
+            <h3>{artwork.title}</h3>
+          )}
+
+          {artwork.medium && (
+            <p>{artwork.medium}</p>
+          )}
+
+          {(artwork.year || artwork.dimensions) && (
+            <p>
+              {[artwork.year, artwork.dimensions]
+                .filter(Boolean)
+                .join(' · ')}
+            </p>
+          )}
+
+          {artwork.location && (
+            <p>{artwork.location}</p>
+          )}
+
+          {artwork.description && (
+            <p class="artwork-description">
+              {artwork.description}
+            </p>
+          )}
+
+        </figcaption>
+
+      </figure>
+    ))}
+  </div>
+
+  <dialog
+    class="lightbox"
+    aria-label="Artwork viewer"
+  >
+
+    <div class="lightbox-header">
+
+      <span
+        class="lightbox-counter"
+        aria-live="polite"
+      ></span>
+
+      <button
+        type="button"
+        class="lightbox-close"
+        aria-label="Close artwork viewer"
+        autofocus
+      >
+        ×
+      </button>
+
+    </div>
+
+    <div class="lightbox-stage">
+
+      <button
+        type="button"
+        class="lightbox-prev"
+        aria-label="Previous artwork"
+      >
+        ‹
+      </button>
+
+      <div class="lightbox-image-container">
+        <img class="lightbox-image" alt="" />
+      </div>
+
+      <button
+        type="button"
+        class="lightbox-next"
+        aria-label="Next artwork"
+      >
+        ›
+      </button>
+
+    </div>
+
+    <div class="lightbox-info"></div>
+
+    <p class="lightbox-hint">
+      Use ← → to navigate · Esc to close
+    </p>
+
+  </dialog>
+
+</div>
+
+<script>
+  document
+    .querySelectorAll<HTMLElement>('[data-artwork-gallery]')
+    .forEach((gallery) => {
+
+      const links = Array.from(
+        gallery.querySelectorAll<HTMLAnchorElement>(
+          '[data-artwork-index]'
+        )
+      );
+
+      const dialog =
+        gallery.querySelector<HTMLDialogElement>('.lightbox');
+
+      if (!dialog || links.length === 0) return;
+      if (typeof dialog.showModal !== 'function') return;
+
+      const image =
+        dialog.querySelector<HTMLImageElement>('.lightbox-image');
+
+      const counter =
+        dialog.querySelector<HTMLElement>('.lightbox-counter');
+
+      const info =
+        dialog.querySelector<HTMLElement>('.lightbox-info');
+
+      const previous =
+        dialog.querySelector<HTMLButtonElement>('.lightbox-prev');
+
+      const next =
+        dialog.querySelector<HTMLButtonElement>('.lightbox-next');
+
+      const close =
+        dialog.querySelector<HTMLButtonElement>('.lightbox-close');
+
+      if (
+        !image ||
+        !counter ||
+        !info ||
+        !previous ||
+        !next ||
+        !close
+      ) return;
+
+      let currentIndex = 0;
+      let lastTrigger: HTMLAnchorElement | null = null;
+      let previousOverflow = '';
+
+      function showArtwork(index: number) {
+
+        currentIndex =
+          (index + links.length) % links.length;
+
+        const link = links[currentIndex];
+        const originalImage = link.querySelector('img');
+
+        image!.src = link.href;
+        image!.alt = originalImage?.alt ?? '';
+
+        counter!.textContent =
+          `${currentIndex + 1} / ${links.length}`;
+
+        const caption = link
+          .closest('figure')
+          ?.querySelector('figcaption');
+
+        info!.replaceChildren();
+
+        if (caption) {
+          Array.from(caption.children).forEach((element) => {
+            info!.appendChild(element.cloneNode(true));
+          });
+        }
+
+        previous!.disabled = links.length < 2;
+        next!.disabled = links.length < 2;
+      }
+
+      links.forEach((link, index) => {
+
+        link.addEventListener('click', (event) => {
+
+          if (
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey
+          ) return;
+
+          event.preventDefault();
+
+          lastTrigger = link;
+
+          showArtwork(index);
+
+          previousOverflow =
+            document.body.style.overflow;
+
+          dialog.showModal();
+
+          document.body.style.overflow = 'hidden';
+
+        });
+
+      });
+
+      previous.addEventListener('click', () => {
+        showArtwork(currentIndex - 1);
+      });
+
+      next.addEventListener('click', () => {
+        showArtwork(currentIndex + 1);
+      });
+
+      close.addEventListener('click', () => {
+        dialog.close();
+      });
+
+      dialog.addEventListener('keydown', (event) => {
+
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          showArtwork(currentIndex - 1);
+        }
+
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          showArtwork(currentIndex + 1);
+        }
+
+      });
+
+      dialog.addEventListener('click', (event) => {
+
+        const target = event.target;
+
+        if (
+          target === dialog ||
+          (
+            target instanceof HTMLElement &&
+            target.classList.contains(
+              'lightbox-image-container'
+            )
+          )
+        ) {
+          dialog.close();
+        }
+
+      });
+
+      dialog.addEventListener('close', () => {
+
+        document.body.style.overflow =
+          previousOverflow;
+
+        lastTrigger?.focus({
+          preventScroll: true
+        });
+
+      });
+
+    });
+</script>
+
+<style>
+  /* ========================================
+     Masonry Gallery
+  ======================================== */
+
+  .artwork-grid {
+    column-count: 3;
+    column-gap: var(--grid-gap, 32px);
+  }
+
+  .artwork {
+    display: inline-block;
+    width: 100%;
+    margin: 0 0 36px;
+    break-inside: avoid;
+    vertical-align: top;
+    box-sizing: border-box;
+  }
+
+  .artwork-image {
+    display: block;
+    cursor: zoom-in;
+  }
+
+  .artwork-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: opacity 0.2s ease;
+  }
+
+  .artwork-image:hover img {
+    opacity: 0.88;
+  }
+
+  .artwork-image:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
+  }
+
+  /* Artwork metadata */
+
+  .artwork-info {
+    margin-top: 12px;
+  }
+
+  .artwork-info:empty {
+    display: none;
+  }
+
+  .artwork-info h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+
+  .artwork-info p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--color-muted, #666);
+    margin: 4px 0;
+  }
+
+  .artwork-info .artwork-description {
+    margin-top: 10px;
+  }
+
+  /* ========================================
+     Lightbox
+  ======================================== */
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 24px 36px;
+    border: 0;
+    box-sizing: border-box;
+    background: #151515;
+    color: #f5f5f5;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .lightbox[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lightbox::backdrop {
+    background: #151515;
+  }
+
+  /* Top navigation */
+
+  .lightbox-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    min-height: 44px;
+  }
+
+  .lightbox-counter {
+    font-size: 14px;
+    color: #aaa;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lightbox button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.2s ease;
+  }
+
+  .lightbox button:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .lightbox button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+  }
+
+  .lightbox button:disabled {
+    opacity: 0.25;
+    cursor: default;
+  }
+
+  .lightbox-close {
+    font-size: 36px;
+    line-height: 1;
+  }
+
+  /* Main image area */
+
+  .lightbox-stage {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 48px;
+    align-items: center;
+    gap: 24px;
+    flex: 1;
+    min-height: 160px;
+    padding: 20px 0;
+  }
+
+  .lightbox-image-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .lightbox-image {
+    display: block;
+    max-width: 100%;
+    max-height: min(72vh, 100%);
+    max-height: min(72dvh, 100%);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .lightbox-prev,
+  .lightbox-next {
+    font-size: 42px;
+    line-height: 1;
+  }
+
+  /* Artwork information */
+
+  .lightbox-info {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 0 8px;
+    flex-shrink: 0;
+  }
+
+  .lightbox-info :global(h3) {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0 0 8px;
+    color: #f5f5f5;
+  }
+
+  .lightbox-info :global(p) {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #bcbcbc;
+    margin: 4px 0;
+  }
+
+  .lightbox-hint {
+    color: #999;
+    text-align: center;
+    font-size: 11px;
+    margin: 10px 0 0;
+    flex-shrink: 0;
+  }
+
+  /* ========================================
+     Responsive Layout
+  ======================================== */
+
+  @media (max-width: 900px) {
+    .artwork-grid {
+      column-count: 2;
+      column-gap: var(--grid-gap-mobile, 24px);
+    }
+
+    .artwork {
+      margin-bottom: 28px;
+    }
+  }
+
+  @media (max-width: 550px) {
+
+    .artwork-grid {
+      column-count: 1;
+    }
+
+    .artwork {
+      margin-bottom: 32px;
+    }
+
+    .lightbox {
+      padding: 12px;
+    }
+
+    .lightbox-stage {
+      grid-template-columns: 44px minmax(0, 1fr) 44px;
+      gap: 4px;
+      padding: 12px 0;
+    }
+
+    .lightbox button {
+      width: 44px;
+      height: 44px;
+    }
+
+    .lightbox-prev,
+    .lightbox-next {
+      font-size: 32px;
+    }
+
+    .lightbox-info {
+      padding: 12px;
+    }
+
+    .lightbox-hint {
+      display: none;
+    }
+  }
+
+  /* Accessibility */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .artwork-image img,
+    .lightbox button {
+      transition: none;
+    }
+
+  }
+
+  /* Small galleries: use horizontal grid layout */
+
+  .artwork-grid.small-gallery {
+    column-count: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--grid-gap, 32px);
+    align-items: start;
+  }
+
+  .small-gallery .artwork {
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .artwork-grid.small-gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--grid-gap-mobile, 24px);
+    }
+  }
+
+  @media (max-width: 550px) {
+    .artwork-grid.small-gallery {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+</style>

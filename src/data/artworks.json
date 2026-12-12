@@ -1,0 +1,224 @@
+[
+  {
+    "id": "tree-lined-road",
+    "category": "paintings",
+    "image": "/images/creative/artworks/paintings/tree-lined-road.webp",
+    "alt": "Sunlit tree-lined road with colorful shadows",
+    "medium": "Watercolor on paper",
+    "year": 2022
+  },
+  {
+    "id": "lakeside-dusk",
+    "category": "paintings",
+    "image": "/images/creative/artworks/paintings/lakeside-dusk.webp",
+    "alt": "A figure at a waterfront railing beneath a twilight sky",
+    "medium": "Watercolor on paper"
+  },
+  {
+    "id": "tree-canopy",
+    "category": "paintings",
+    "image": "/images/creative/artworks/paintings/tree-canopy.webp",
+    "alt": "Green and yellow tree canopies framing a blue sky",
+    "medium": "Watercolor on paper"
+  },
+  {
+    "id": "urban-sky",
+    "category": "paintings",
+    "image": "/images/creative/artworks/paintings/urban-sky.webp",
+    "alt": "An upward view of sketched buildings surrounding a colorful painted sky"
+  },
+  {
+    "id": "city-street",
+    "category": "paintings",
+    "image": "/images/creative/artworks/paintings/city-street.webp",
+    "alt": "Elevated train and traffic between tall buildings at sunset",
+    "medium": "Watercolor on paper",
+    "year": 2021
+  },
+  {
+    "id": "bartender",
+    "category": "paintings",
+    "image": "/images/creative/artworks/paintings/bartender.webp",
+    "alt": "Bartender preparing a red cocktail at a counter",
+    "medium": "Watercolor on paper"
+  },
+  {
+    "id": "light-under-pier",
+    "category": "paintings",
+    "image": "/images/creative/artworks/paintings/light-under-pier.webp",
+    "alt": "Warm sunlight shining between dark supports above rippling water",
+    "medium": "Watercolor on paper"
+  },
+  {
+    "id": "parking-lot",
+    "category": "paintings",
+    "image": "/images/creative/artworks/paintings/parking-lot.webp",
+    "alt": "Parking area and distant mountains under dramatic clouds",
+    "medium": "Watercolor on paper",
+    "year": 2022
+  },
+  {
+    "id": "water-study",
+    "category": "paintings",
+    "image": "/images/creative/artworks/paintings/water-study.webp",
+    "alt": "Small painting of blue water and shoreline rocks photographed on a textured surface",
+    "medium": "Watercolor on paper"
+  },
+  {
+    "id": "fish-market",
+    "category": "paintings",
+    "image": "/images/creative/artworks/paintings/fish-market.webp",
+    "alt": "Fish and octopus displayed at a market stall",
+    "medium": "Watercolor on paper"
+  },
+  {
+    "id": "mountain-view",
+    "category": "paintings",
+    "image": "/images/creative/artworks/paintings/mountain-view.webp",
+    "alt": "Watercolor of snowy mountains photographed in front of the mountain landscape",
+    "medium": "Watercolor on paper"
+  },
+  {
+    "id": "solitary-rider",
+    "category": "paintings",
+    "image": "/images/creative/artworks/paintings/solitary-rider.webp",
+    "alt": "A solitary rider beneath a pale blue sky in an open landscape",
+    "medium": "Acrylic"
+  },
+  {
+    "id": "open-road",
+    "category": "paintings",
+    "image": "/images/creative/artworks/paintings/open-road.webp",
+    "alt": "An orange highway receding toward a distant car beneath a cloudy sky",
+    "medium": "Acrylic",
+    "year": 2020
+  },
+  {
+    "id": "cat-portrait",
+    "category": "paintings",
+    "image": "/images/creative/artworks/paintings/cat-portrait.webp",
+    "alt": "A finely drawn blue-eyed cat against a textured red and pink painted background",
+    "medium": "Pen and acrylic",
+    "year": 2020
+  },
+  {
+    "id": "riverside-reflections",
+    "category": "paintings",
+    "image": "/images/creative/artworks/paintings/riverside-reflections.webp",
+    "alt": "A calm blue river reflecting trees with flowers in the foreground",
+    "medium": "Acrylic",
+    "year": 2020
+  },
+  {
+    "id": "harbor-reflections",
+    "category": "paintings",
+    "image": "/images/creative/artworks/paintings/harbor-reflections.webp",
+    "alt": "Colorful sunset reflections on water with silhouetted boats along the horizon",
+    "medium": "Acrylic marker"
+  },
+  {
+    "id": "self-portrait",
+    "category": "drawings",
+    "image": "/images/creative/artworks/drawings/self-portrait.webp",
+    "alt": "Self-portrait with red hair, a jaguar and ribbon-like forms on a yellow background",
+    "title": "Self-Portrait",
+    "medium": "Colored pencil on paper",
+    "dimensions": "25 × 35 in"
+  },
+  {
+    "id": "italy-travels",
+    "category": "drawings",
+    "image": "/images/creative/artworks/drawings/italy-travels.webp",
+    "alt": "Three monochrome urban scenes from travels in Italy",
+    "title": "Italy Travels",
+    "medium": "Pen on canvas",
+    "dimensions": "22 × 30 in"
+  },
+  {
+    "id": "hand-study",
+    "category": "drawings",
+    "image": "/images/creative/artworks/drawings/hand-study.webp",
+    "alt": "Line drawing of two hands reaching toward one another",
+    "medium": "Pen",
+    "year": 2019
+  },
+  {
+    "id": "linear-city",
+    "category": "drawings",
+    "image": "/images/creative/artworks/drawings/linear-city.webp",
+    "alt": "Patterned buildings in black linework beneath a colored sky",
+    "title": "Linear City",
+    "medium": "Pen and colored media"
+  },
+  {
+    "id": "blue-iguana",
+    "category": "drawings",
+    "image": "/images/creative/artworks/drawings/blue-iguana.webp",
+    "alt": "Detailed pen drawings of iguanas against a blue background",
+    "title": "Blue Iguana",
+    "medium": "Pen and colored pencil on paper",
+    "dimensions": "22 × 30 in"
+  },
+  {
+    "id": "figure-study-orange",
+    "category": "studies",
+    "image": "/images/creative/artworks/studies/figure-study-orange.webp",
+    "alt": "Small watercolor of a standing figure against an orange wall, held by hand",
+    "medium": "Watercolor on paper",
+    "year": 2022,
+    "description": "A study based on an online reference image; original source not recorded."
+  },
+  {
+    "id": "watercolor-seascape-italy",
+    "category": "paintings",
+    "image": "/images/creative/artworks/paintings/watercolor-seascape-italy.webp",
+    "alt": "Blue sea beneath a colorful sunset with distant boats and hills",
+    "medium": "Watercolor on paper",
+    "location": "Italy",
+    "description": "A watercolor reinterpretation of the same photograph used for the acrylic marker seascape, taken during my first trip to Italy."
+  },
+  {
+    "id": "circular-pen-study",
+    "category": "studies",
+    "image": "/images/creative/artworks/studies/circular-pen-study.webp",
+    "alt": "Circular ink composition with geometric patterns and small figurative scenes",
+    "medium": "Pen on paper"
+  },
+  {
+    "id": "white-pencil-black-paper-study",
+    "category": "drawings",
+    "image": "/images/creative/artworks/drawings/white-pencil-black-paper-study.webp",
+    "alt": "White pencil drawing of rumpled bedding in a dark interior",
+    "medium": "White colored pencil on black cardstock"
+  },
+  {
+    "id": "half-dome-yosemite",
+    "category": "paintings",
+    "image": "/images/creative/artworks/paintings/half-dome-yosemite.webp",
+    "alt": "Rocky mountain face illuminated by warm sunset light",
+    "medium": "Watercolor on paper",
+    "year": 2025,
+    "location": "Yosemite National Park, California, USA",
+    "description": "Started during my July 2025 visit to Yosemite and refined after returning home."
+  },
+  {
+    "id": "bridalveil-fall-yosemite",
+    "category": "paintings",
+    "image": "/images/creative/artworks/paintings/bridalveil-fall-yosemite.webp",
+    "alt": "A waterfall framed by green and yellow foliage",
+    "medium": "Watercolor on paper",
+    "year": 2025,
+    "location": "Yosemite National Park, California, USA",
+    "description": "Started during my July 2025 visit to Yosemite and refined after returning home."
+  },
+  {
+    "id": "bison-yellowstone",
+    "category": "paintings",
+    "image": "/images/creative/artworks/paintings/bison-yellowstone.webp",
+    "alt": "A bison in a grassy landscape with evergreen trees and snowy mountains",
+    "medium": "Watercolor on paper",
+    "year": 2025,
+    "location": "Yellowstone National Park, USA",
+    "description": "Inspired by a bison I saw during my March 2025 visit to Yellowstone."
+  }
+]

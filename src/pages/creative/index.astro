@@ -1,15 +1,18 @@
 ---
 import PortfolioPage from '../../components/PortfolioPage.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import GalleryPreview from '../../components/GalleryPreview.astro';
 import { getCollection } from 'astro:content';
 
 // Read all Creative projects
+
 const creativeProjects = await getCollection(
   'projects',
   ({ data }) => data.section === 'creative'
 );
 
 // Sort projects by their order value
+
 creativeProjects.sort(
   (a, b) => (a.data.order ?? 999) - (b.data.order ?? 999)
 );
@@ -21,6 +24,7 @@ creativeProjects.sort(
   description="A collection of architecture, art, design, and hands-on creative explorations."
   sectionTitle="Selected Works"
 >
+
   {
     creativeProjects.length > 0 ? (
       <div class="project-grid">
@@ -29,9 +33,14 @@ creativeProjects.sort(
         ))}
       </div>
     ) : (
-      <p class="empty-message">Creative projects coming soon.</p>
+      <p class="empty-message">
+        Creative projects coming soon.
+      </p>
     )
   }
+
+  <GalleryPreview />
+
 </PortfolioPage>
 
 <style>

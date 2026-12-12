@@ -5,7 +5,7 @@ A personal website and evolving portfolio documenting my technical projects, cre
 **Live site:** https://chuyuanzhu.github.io/  
 **Repository:** https://github.com/ChuyuanZhu/chuyuanzhu.github.io
 
-> **Project status:** Core infrastructure and Homepage V1 are complete locally. The next priority is migrating real portfolio content, starting with existing architecture projects.
+> **Project status:** Homepage V1, Creative Portfolio, and Artworks Gallery V2 are complete locally and have passed local browser testing and production build. Deployment verification is pending. The next major priority is Technical Portfolio development.
 
 ## Purpose
 
@@ -387,12 +387,207 @@ If the remote repository has changed, inspect and synchronize carefully before p
 
 See ROADMAP.md for the current development plan.
 
-Immediate priority:
+Immediate priorities:
 
-Migrate existing architecture portfolio projects and establish a practical workflow for adding real project content.
+- Complete Creative Portfolio deployment verification.
+- Develop and document real Technical projects.
+- Complete Wine Picker project content.
+- Explore software tools, automation, data projects,
+  electronics, embedded systems, and physical making.
 
-Further technical projects, professional information, and visual improvements will be added incrementally.
+Further creative works and visual improvements
+will be added incrementally.
 
 ---
 
 Built and maintained as an evolving personal project.
+
+---
+
+## Artworks Gallery
+
+The Artworks Gallery provides a lightweight way to display
+individual artworks without creating a separate project page
+for every piece.
+
+Gallery URL:
+
+`/creative/artworks/`
+
+### Content Organization
+
+The Creative section supports two complementary content systems:
+
+1. Individual Projects
+   - Markdown and Astro Content Collections.
+   - Dedicated project detail pages.
+   - Suitable for concept-driven work and complete projects.
+
+2. Artworks Gallery
+   - JSON-based artwork metadata.
+   - Shared gallery presentation.
+   - Suitable for paintings, drawings, and smaller experiments.
+
+Gallery categories:
+
+- `paintings`: Watercolor, acrylic, acrylic marker, and related media.
+- `drawings`: Pen, pencil, colored pencil, and line work.
+- `studies`: Studies, experiments, and smaller creative exercises.
+
+Categories describe the primary presentation of an artwork.
+Individual media are recorded separately.
+
+### Gallery Architecture
+
+```text
+src/
+  components/
+    ArtworkGallery.astro
+    GalleryPreview.astro
+  data/
+    artworks.json
+    gallery-preview.json
+  pages/
+    creative/
+      index.astro
+      artworks/
+        index.astro
+
+public/
+  images/
+    creative/
+      artworks/
+        paintings/
+        drawings/
+        studies/
+```
+
+### Adding an Artwork
+
+1. Prepare a web-optimized image.
+2. Preserve the original artwork aspect ratio.
+3. Store the image in the appropriate artworks directory.
+4. Add an entry to `src/data/artworks.json`.
+5. Preview the gallery locally.
+
+Example:
+
+```json
+{
+  "id": "my-artwork",
+  "category": "paintings",
+  "medium": "Watercolor on paper",
+  "image": "/images/creative/artworks/paintings/my-artwork.webp",
+  "alt": "A watercolor landscape with trees and mountains"
+}
+```
+
+Required fields:
+
+- id
+- category
+- image
+- alt
+
+Optional fields:
+
+- title
+- medium
+- year
+- dimensions
+- description
+- location
+
+Do not invent unknown artwork information.
+Optional fields may be omitted.
+
+Artwork display order within each category follows
+the order of entries in artworks.json.
+
+### Gallery Presentation
+
+The gallery uses native CSS multi-column layout
+to create a masonry-style presentation.
+
+Categories containing three or fewer artworks
+use a horizontal CSS Grid layout instead.
+
+The gallery preserves original image aspect ratios
+and supports responsive desktop and mobile layouts.
+
+An HTML dialog and native JavaScript provide
+an in-page Lightbox with:
+
+- Full-image viewing.
+- Previous and next navigation within the current category.
+- Keyboard navigation.
+- Escape-to-close support.
+- Artwork metadata.
+- Focus restoration after closing.
+
+Standard image links remain available as a fallback
+when JavaScript is unavailable.
+
+No additional npm dependencies are required.
+
+### Selecting Gallery Preview Artworks
+
+The Creative page displays selected gallery artworks
+using the configuration file:
+
+`src/data/gallery-preview.json`
+
+Example:
+
+```json
+[
+  "tree-lined-road",
+  "harbor-reflections",
+  "blue-iguana",
+  "half-dome-yosemite"
+]
+```
+
+Use existing artwork IDs to select representative works.
+
+The order of IDs determines the preview composition.
+
+The preview currently displays up to four artworks.
+Artwork images and metadata are read directly from artworks.json.
+
+The preview may crop images for its editorial composition.
+The full gallery and Lightbox preserve the complete image.
+
+### Image Optimization
+
+Prefer WebP for website images.
+
+Keep high-resolution originals outside the public repository.
+
+Preserve artwork composition, proportions, and colors.
+Avoid unnecessary upscaling and excessive compression.
+
+The local cwebp command-line tool may be used:
+
+```bash
+cwebp -q 88 -m 6 -resize 2800 0 input.webp -o output.webp
+```
+
+Adjust image quality and resolution according to the artwork.
+
+cwebp is an optional local asset preparation tool,
+not a website runtime dependency.
+
+### Content Ownership
+
+Distinguish original artwork from third-party references.
+
+Document known sources and ownership where relevant.
+Attribution does not replace permission to publish.
+
+Do not publish confidential materials or third-party assets
+without an appropriate legal basis.
+
+Keep fan studies, copies, and uncertain reference materials
+outside the public portfolio when publication rights
+have not been established.

@@ -1,8 +1,11 @@
+
 # Personal Website Roadmap
 
-This roadmap tracks the development of the Chuyuan Zhu personal website and portfolio.
+This roadmap tracks the development of the
+Chuyuan Zhu personal website and portfolio.
 
-The website is intended to evolve with my professional capabilities, technical interests, creative work, and personal projects.
+The website evolves with my professional capabilities,
+technical interests, creative work, and personal projects.
 
 ## Phase 1 — Website Foundation
 
@@ -34,8 +37,6 @@ The website is intended to evolve with my professional capabilities, technical i
 - [x] Add Architecture Study placeholder project
 - [x] Establish initial responsive project layout
 
-Remaining real content tasks are consolidated into Phase 6 and Phase 7.
-
 ## Phase 4 — GitHub & Deployment
 
 - [x] Connect local Git to GitHub
@@ -44,7 +45,6 @@ Remaining real content tasks are consolidated into Phase 6 and Phase 7.
 - [x] Complete initial production build
 - [x] Publish website
 - [x] Verify initial public deployment
-- [ ] Verify Homepage V1 automatic deployment
 
 ## Phase 5 — Homepage & Design System V1
 
@@ -53,15 +53,15 @@ Remaining real content tasks are consolidated into Phase 6 and Phase 7.
 - [x] Establish personal website positioning
 - [x] Redesign homepage Hero
 - [x] Add automatic Featured Projects
-- [x] Reuse existing ProjectCard component
-- [x] Add Technical and Creative navigation cards
+- [x] Reuse ProjectCard component
+- [x] Add Technical and Creative navigation
 - [x] Add About preview
 - [x] Add homepage anchor navigation
 
 ### Global Design System
 
 - [x] Create global.css
-- [x] Establish global Design Tokens
+- [x] Establish Design Tokens
 - [x] Define shared typography and colors
 - [x] Define shared layout widths and spacing
 - [x] Define shared card and button radii
@@ -71,87 +71,138 @@ Remaining real content tasks are consolidated into Phase 6 and Phase 7.
 - [x] Connect PortfolioPage to Design Tokens
 - [x] Connect About page to Design Tokens
 - [x] Connect project detail template to Design Tokens
-- [x] Unify Technical and Creative grid spacing
-- [x] Add basic empty states
+- [x] Unify portfolio grid spacing
 - [x] Improve responsive layouts
-- [x] Complete local production build
+- [x] Complete production build
 
 ### Release
 
-- [ ] Update project documentation
-- [ ] Commit Homepage V1
-- [ ] Push changes to GitHub
-- [ ] Verify GitHub Actions deployment
+- [x] Update development documentation
+- [x] Commit Homepage V1
+- [x] Push to GitHub
+- [x] Complete deployment
+- [x] Verify live website
+
+## Phase 6 — Creative Portfolio & Artworks Gallery
+
+### 6.1 Individual Creative Projects
+
+- [x] Recover original Squarespace portfolio materials
+- [x] Establish creative image directory structure
+- [x] Prepare WebP images and project metadata
+- [x] Migrate Fluxion
+- [x] Migrate Modular Housing System
+- [x] Migrate Escaping Manual
+- [x] Migrate Fragments of My Life
+- [x] Migrate Alternating Time and Space
+- [x] Remove Architecture Study demo
+- [x] Configure featured projects and ordering
+
+### 6.2 Artworks Gallery V1
+
+- [x] Establish JSON artwork metadata
+- [x] Create reusable ArtworkGallery component
+- [x] Create independent Artworks page
+- [x] Establish artwork categories
+- [x] Preserve original image aspect ratios
+- [x] Support optional artwork metadata
+- [x] Enable Creative and Gallery navigation
+- [x] Migrate Batch 01 artworks
+- [x] Migrate Batch 02 artworks
+- [x] Migrate Batch 03 artworks
+- [x] Establish initial collection of 28 artworks
+
+### 6.3 Artworks Gallery V2
+
+- [x] Implement masonry-style layout
+- [x] Implement hybrid layout for small categories
+- [x] Implement native HTML dialog Lightbox
+- [x] Add previous and next artwork navigation
+- [x] Add keyboard navigation
+- [x] Add dynamic artwork metadata
+- [x] Add configurable Gallery Preview
+- [x] Integrate Gallery Preview into Creative page
+- [x] Optimize oversized project cover image
+- [x] Back up high-resolution image outside repository
+
+### 6.4 Release
+
+- [x] Complete local desktop browser testing
+- [x] Complete simulated mobile browser testing
+- [ ] Complete publication-rights review
+- [x] Update development documentation
+- [x] Complete final production build
+- [ ] Review staged files
+- [ ] Commit Creative Portfolio and Gallery V2
+- [ ] Push to GitHub
+- [ ] Verify GitHub Actions
 - [ ] Verify live website
-- [ ] Review mobile navigation on a physical mobile device
-
-Homepage V1 uses a minimal visual design as a flexible starting point. Future redesigns are expected and encouraged.
-
-## Phase 6 — Architecture Portfolio Migration
-
-Current next development priority.
-
-- [ ] Locate and organize original Squarespace portfolio materials
-- [ ] Review original architecture projects
-- [ ] Decide initial project selection and display order
-- [ ] Establish consistent image directory structure
-- [ ] Prepare web-optimized cover images
-- [ ] Prepare architectural drawings and project images
-- [ ] Migrate the first real architecture project
-- [ ] Test image display and project detail layout
-- [ ] Improve architectural presentation where necessary
-- [ ] Migrate remaining selected architecture projects
-- [ ] Remove or replace Architecture Study demo
-- [ ] Select real featured projects
-- [ ] Verify desktop and mobile display
-- [ ] Publish architecture portfolio content
 
 ## Phase 7 — Technical & Personal Portfolio Development
 
-Develop and publish projects incrementally.
+Next major development priority after Phase 6 release.
 
 ### Technical Projects
 
 - [ ] Complete Wine Picker project documentation
 - [ ] Add real screenshots and links for Wine Picker
-- [ ] Add Digital Playground
 - [ ] Add What to Eat?
-- [ ] Add software tools and automation projects
-- [ ] Add data science and visualization projects
-- [ ] Explore electronics and embedded systems projects
-- [ ] Explore functional 3D printing and engineering projects
-- [ ] Add independently developed open-source projects
-
-### Creative Projects
-
-- [ ] Add illustration and painting projects
-- [ ] Add woodworking and leathercraft projects
-- [ ] Add 3D art and design projects
-- [ ] Add other creative and physical-making projects
+- [ ] Add Digital Playground
+- [ ] Develop practical software tools
+- [ ] Develop automation projects
+- [ ] Develop data analysis and visualization projects
+- [ ] Explore IT and infrastructure projects
+- [ ] Explore electronics and embedded systems
+- [ ] Explore functional 3D printing
+- [ ] Develop independently created open-source projects
 
 ### Professional Profile
 
 - [ ] Improve About page
-- [ ] Add professional experience
+- [ ] Update professional experience
 - [ ] Add skills supported by real projects
-- [ ] Add appropriate contact and professional profile links
-- [ ] Consider a downloadable resume
+- [ ] Add appropriate professional profile links
+- [ ] Consider downloadable resume
+
+### Ongoing Creative Development
+
+- [ ] Add new paintings and drawings incrementally
+- [ ] Add woodworking and leathercraft projects
+- [ ] Add 3D art and physical-making projects
+- [ ] Recover higher-resolution original artwork images
+- [ ] Supplement artwork dates and metadata
 
 ## Phase 8 — Future Expansion
 
 Implement only when useful.
 
+### Content Management
+
+- [ ] Consider centralized independent project ordering
+- [ ] Consider visual project ordering tools
+- [ ] Add artwork medium filters if needed
+- [ ] Add project search if needed
+
+### Visual Design and Interaction
+
 - [ ] Review visual identity and typography
-- [ ] Improve project presentation and gallery layouts
-- [ ] Add project category filters if needed
-- [ ] Consider project search
-- [ ] Consider Notes or Journal
-- [ ] Consider interactive project demonstrations
-- [ ] Improve SEO
-- [ ] Perform a comprehensive accessibility review
-- [ ] Review website performance
+- [ ] Improve individual project presentation
+- [ ] Consider reusable project image galleries
+- [ ] Improve Lightbox touch interactions if needed
+- [ ] Review image loading and performance
+
+### Website Quality
+
+- [ ] Perform physical mobile-device testing
+- [ ] Perform comprehensive accessibility review
+- [ ] Improve SEO and page-specific metadata
 - [ ] Optimize larger image collections
 - [ ] Review unused starter components
+
+### Optional Expansion
+
+- [ ] Consider Notes or Journal
+- [ ] Consider interactive project demonstrations
 - [ ] Consider a custom domain
 
 ## Ongoing Principles
@@ -159,11 +210,14 @@ Implement only when useful.
 - Prioritize real projects and demonstrable capabilities.
 - Keep the website static-first.
 - Prefer native web technologies.
-- Keep project content independent from visual design.
-- Avoid unnecessary dependencies and premature complexity.
+- Separate content, structure, and presentation.
+- Preserve original artwork composition.
+- Avoid unnecessary dependencies.
 - Maintain source ownership and portability.
 - Protect confidential and personal information.
+- Review publication rights.
 - Make small, testable, reversible changes.
-- Keep documentation aligned with actual development progress.
+- Keep documentation aligned with actual progress.
 
-See README.md for long-term maintainability guidelines and AGENTS.md for AI-assisted development rules.
+See README.md for maintainability guidelines
+and AGENTS.md for AI-assisted development rules.

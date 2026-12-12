@@ -203,3 +203,89 @@ Follow the current ROADMAP.md and latest DEVLOG.md entry.
 Prefer completing meaningful project content over adding unnecessary infrastructure or decorative features.
 
 When uncertain, preserve simplicity, maintainability, portability, accessibility, and the project owner's control.
+
+---
+
+## Artworks Gallery Maintenance
+
+The Creative section uses two distinct content systems.
+
+Independent projects:
+
+- src/content/projects/
+- Markdown and YAML frontmatter.
+- Astro Content Collections.
+- ProjectCard and dynamic detail pages.
+
+Individual artworks:
+
+- src/data/artworks.json
+- src/components/ArtworkGallery.astro
+- src/components/GalleryPreview.astro
+- src/data/gallery-preview.json
+- src/pages/creative/artworks/index.astro
+
+Do not merge these systems without a demonstrated need.
+
+### Artwork Data Rules
+
+- Use stable, unique artwork IDs.
+- Preserve existing artwork IDs and image paths where practical.
+- Use paintings, drawings, or studies as gallery categories.
+- Record the actual medium separately from the category.
+- Require image paths and meaningful alternative text.
+- Keep titles, years, dimensions, locations,
+  and descriptions optional.
+- Do not invent missing artwork information.
+- Preserve existing metadata when adding artwork batches.
+- Check for duplicate artworks and duplicate IDs.
+
+Artwork ordering follows JSON array order
+within each category.
+
+Independent project ordering continues to use
+the existing Markdown order field.
+
+### Gallery Presentation Rules
+
+- Preserve original image aspect ratios in the full gallery.
+- Do not force artwork images into fixed-ratio cropped cards.
+- Keep masonry-style layout for larger artwork groups.
+- Use CSS Grid for categories with three or fewer works.
+- Preserve responsive layouts and keyboard accessibility.
+- Maintain native HTML dialog Lightbox behavior.
+- Preserve normal image links as a fallback.
+- Avoid unnecessary third-party gallery dependencies.
+
+### Gallery Preview Rules
+
+- Read selected artwork IDs from gallery-preview.json.
+- Reuse image assets and metadata from artworks.json.
+- Preserve owner control over preview selection and order.
+- Do not duplicate artwork data inside page templates.
+- Preview cropping is permitted for composition,
+  but the full gallery must preserve the complete image.
+
+### Asset Preparation Rules
+
+- Prefer optimized local WebP images.
+- Preserve artwork composition and colors.
+- Do not upscale or AI-redraw original artwork without permission.
+- Preserve high-resolution originals outside the repository.
+- Do not commit unnecessary large original assets.
+- cwebp may be used as an optional local preparation tool.
+- Do not add image-processing packages to the website
+  without a demonstrated need.
+
+### Publication and Testing
+
+- Distinguish original artwork from third-party reference material.
+- Do not assume attribution establishes publication permission.
+- Exclude uncertain fan studies or copied works from release
+  unless their publication basis is established.
+- Verify all artwork image paths and selected preview IDs.
+- Test masonry, small-category layouts, Lightbox,
+  keyboard controls, and responsive behavior.
+- Distinguish browser simulation from physical-device testing.
+- Do not mark a production build or deployment as successful
+  before verifying the actual result.
