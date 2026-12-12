@@ -5,7 +5,7 @@ A personal website and evolving portfolio documenting my technical projects, cre
 **Live site:** https://chuyuanzhu.github.io/  
 **Repository:** https://github.com/ChuyuanZhu/chuyuanzhu.github.io
 
-> **Project status:** Homepage V1, Creative Portfolio, and Artworks Gallery V2 are complete locally and have passed local browser testing and production build. Deployment verification is pending. The next major priority is Technical Portfolio development.
+> **Project status:** Homepage V1, Creative Portfolio, and Artworks Gallery V2 are complete and deployed successfully to GitHub Pages. The next major priority is Technical Portfolio development.
 
 ## Purpose
 

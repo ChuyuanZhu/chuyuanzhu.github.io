@@ -132,11 +132,11 @@ technical interests, creative work, and personal projects.
 - [ ] Complete publication-rights review
 - [x] Update development documentation
 - [x] Complete final production build
-- [ ] Review staged files
-- [ ] Commit Creative Portfolio and Gallery V2
-- [ ] Push to GitHub
-- [ ] Verify GitHub Actions
-- [ ] Verify live website
+- [x] Review staged files
+- [x] Commit Creative Portfolio and Gallery V2
+- [x] Push to GitHub
+- [x] Verify GitHub Actions
+- [x] Verify live website
 
 ## Phase 7 — Technical & Personal Portfolio Development
 

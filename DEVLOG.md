@@ -481,8 +481,8 @@ Avoid unnecessary homepage redesign or additional technical features until real 
 
 ## Milestone: Creative Portfolio & Artworks Gallery V2
 
-**Status:** Local implementation, browser testing, and production build complete.
-Public deployment verification pending.
+**Status:** Local implementation, browser testing,
+production build, and public deployment complete.
 
 ## 1. Creative Portfolio Migration
 
@@ -723,3 +723,45 @@ Creative Portfolio and Artworks Gallery V2
 are ready for Git staging and release review.
 
 Public deployment verification remains pending.
+
+## 13. Release & Deployment
+
+Date: 2026-12-12
+
+Release: Creative Portfolio & Artworks Gallery V2
+
+Commit: 577c7c6
+
+Commit message:
+Migrate creative portfolio and implement artworks gallery V2
+
+Branch: main
+
+Release statistics:
+
+- 71 files changed.
+- 2185 insertions.
+- 99 deletions.
+- 54 WebP images added.
+- 5 independent creative projects.
+- 28 individual artworks.
+- 11 generated static pages.
+- Local build duration: 715ms.
+- Git transfer size: 27.92 MiB.
+- No additional npm dependencies.
+
+Deployment:
+
+- Git push completed successfully.
+- GitHub Actions deployment #5 completed successfully.
+- Cloud deployment duration: 40 seconds.
+- Live website verification completed.
+
+Phase 6 implementation and technical release
+are complete.
+
+Outstanding publication-rights review remains
+documented in ROADMAP.md.
+
+Next phase:
+Technical & Personal Portfolio Development.
